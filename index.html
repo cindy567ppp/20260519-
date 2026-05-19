@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>漫畫創作者｜個人網站</title>
+
+  <!-- 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Noto Sans TC', sans-serif;
+      background:#f4f4f4;
+      color:#222;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+      position:relative;
+      height:420px;
+      overflow:hidden;
+      background:#111;
+    }
+
+    .hero img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter:brightness(0.65);
+    }
+
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+        to top,
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.2)
+      );
+    }
+
+    .hero-content{
+      position:absolute;
+      left:60px;
+      bottom:60px;
+      color:white;
+    }
+
+    .hero-content h1{
+      font-size:4rem;
+      font-weight:900;
+      letter-spacing:4px;
+      margin-bottom:10px;
+    }
+
+    .hero-content p{
+      font-size:1.1rem;
+      opacity:.9;
+    }
+
+    /* =========================
+       NAV
+    ========================= */
+
+    .nav{
+      background:#151d35;
+      padding:16px 50px;
+      display:flex;
+      gap:30px;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .nav a{
+      color:white;
+      font-weight:700;
+      transition:.2s;
+    }
+
+    .nav a:hover{
+      color:#ffd95a;
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:50px 20px;
+      display:grid;
+      grid-template-columns: 2fr 1fr;
+      gap:40px;
+    }
+
+    /* =========================
+       WORK GRID
+    ========================= */
+
+    .section-title{
+      font-size:2rem;
+      font-weight:900;
+      margin-bottom:30px;
+      position:relative;
+      padding-left:18px;
+    }
+
+    .section-title::before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:5px;
+      width:8px;
+      height:35px;
+      background:#ff6464;
+      border-radius:10px;
+    }
+
+    .work-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      transition:.25s;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 10px 24px rgba(0,0,0,.15);
+    }
+
+    .card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:18px;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#ff6464;
+      color:white;
+      font-size:.8rem;
+      padding:5px 10px;
+      border-radius:30px;
+      margin-bottom:12px;
+      font-weight:700;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      font-size:1.1rem;
+    }
+
+    .card p{
+      color:#666;
+      line-height:1.6;
+      font-size:.95rem;
+    }
+
+    /* =========================
+       SIDEBAR
+    ========================= */
+
+    .sidebar{
+      position:sticky;
+      top:90px;
+      height:fit-content;
+    }
+
+    .profile{
+      background:white;
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      box-shadow:0 6px 20px rgba(0,0,0,.08);
+    }
+
+    .profile img{
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      object-fit:cover;
+      border:5px solid #ff6464;
+      margin-bottom:20px;
+    }
+
+    .profile h2{
+      margin-bottom:10px;
+      font-size:1.5rem;
+    }
+
+    .profile p{
+      color:#666;
+      margin-bottom:25px;
+      line-height:1.7;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#151d35;
+      color:white;
+      padding:14px 26px;
+      border-radius:12px;
+      font-weight:700;
+      transition:.2s;
+    }
+
+    .btn:hover{
+      background:#ff6464;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer{
+      text-align:center;
+      padding:50px 20px;
+      color:#777;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:900px){
+
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        height:320px;
+      }
+
+      .hero-content{
+        left:25px;
+        bottom:35px;
+      }
+
+      .hero-content h1{
+        font-size:2.5rem;
+      }
+
+      .nav{
+        padding:15px 20px;
+        overflow:auto;
+      }
+
+      .sidebar{
+        position:static;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- 這裡可放你的封面圖 -->
+    <img src="me.jpg" alt="封面">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>你的名字</h1>
+      <p>漫畫創作者 / 插畫 / 故事分鏡</p>
+    </div>
+
+  </section>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#">作品</a>
+    <a href="#">角色集</a>
+    <a href="#">關於我</a>
+    <a href="#">聯絡</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- LEFT -->
+    <section>
+
+      <h2 class="section-title">連載作品</h2>
+
+      <div class="work-grid">
+
+        <!-- 卡片 -->
+        <div class="card">
+          <img src="me.jpg" alt="">
+          <div class="card-content">
+            <div class="tag">連載中</div>
+            <h3>作品名稱</h3>
+            <p>
+              這裡可以放漫畫作品介紹、
+              故事設定或角色簡介。
+            </p>
+          </div>
+        </div>
+
+        <!-- 卡片 -->
+        <div class="card">
+          <img src="me.jpg" alt="">
+          <div class="card-content">
+            <div class="tag">短篇</div>
+            <h3>短篇漫畫</h3>
+            <p>
+              以簡潔現代漫畫平台風格呈現，
+              類似你提供的畫面配置。
+            </p>
+          </div>
+        </div>
+
+        <!-- 卡片 -->
+        <div class="card">
+          <img src="me.jpg" alt="">
+          <div class="card-content">
+            <div class="tag">插畫</div>
+            <h3>角色設定集</h3>
+            <p>
+              可放角色設計、封面插畫、
+              世界觀與草稿設定。
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RIGHT -->
+    <aside class="sidebar">
+
+      <div class="profile">
+
+        <!-- 個人照片 -->
+        <img src="me.jpg" alt="個人照片">
+
+        <h2>你的名字</h2>
+
+        <p>
+          喜歡創作漫畫、BL、角色互動、
+          都市故事與獨立短篇作品。
+        </p>
+
+        <!-- PDF -->
+        <a href="work.pdf" target="_blank" class="btn">
+          查看作品集 PDF
+        </a>
+
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer>
+    © 2026 Comic Portfolio
+  </footer>
+
+</body>
+</html>
